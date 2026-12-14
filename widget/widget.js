@@ -24,35 +24,59 @@ const sayIn = n => (n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yeste
 const count = (n, one, many = one + "s") => n + " " + (+n === 1 ? one : many);
 const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d = new Date(now); return { at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: {} }; });
 
-// Palette: warm peach ground, cocoa ink, deep orange accent. Two cats: a ginger and a gray.
+// ---- Make it yours -------------------------------------------------------
+// GOAL: how many cans a day your cats get. One check circle for each.
+const GOAL = 2;
+// Palette: cobalt blue ground, white ink. Flat shapes, big round eyes.
 const P = (light, dark) => ({ light, dark }), LEFT = { maxWidth: "infinity", frameAlign: "leading" };
-const GROUND = P("#FFE6D2", "#2A1C15"), INK = P("#3A2216", "#FFEBDD"), ACCENT = P("#B4410E", "#FFA06A");
-const { t, second, main, box, root: base } = system({ ground: GROUND, well: P("#FFD5B8", "#3D2A20"), ink: INK, gray: P("#3A2216B3", "#FFEBDDB3"), accent: ACCENT, muted: P("#3A22169E", "#FFEBDD8C") });
-const COATS = [P("#F29A48", "#F2A35E"), P("#9C918C", "#BDB3AD")];
-const FACE = "#3A2216", PINK = "#F6AFA2", NOSE = "#E0606F", BLUSH = "#FF7F8E", HEART = P("#C81E4A", "#FF8FA8");
-const INK25 = { color: INK, opacity: 0.2 };
-
-// One cat face as a few flat paths, in a 0...1 square.
+const GROUND = P("#2450B8", "#101C40"), INK = P("#FFFFFF", "#F3F6FF"), ACCENT = INK;
+const { t, second, main, box, root: base } = system({ ground: GROUND, well: P("#1B43A3", "#1A2B5C"), ink: INK, gray: P("#FFFFFFD0", "#F3F6FFC4"), accent: ACCENT, muted: P("#FFFFFFB8", "#F3F6FFA0") });
+const FACE = "#1B1B22", NOSE = "#F08A8A", BLUSH = "#FF8FA0", HEART = "#FFB3C6", WHITE = "#FFFDF8";
+const INK25 = { color: INK, opacity: 0.25 };
 const ring = (cx, cy, r) => [["M", cx + r, cy], ["A", cx, cy, r, 0, 360], ["Z"]];
-const HEAD = ring(0.5, 0.6, 0.4), EAR_L = [["M", 0.1, 0.5], ["L", 0.15, 0.04], ["L", 0.43, 0.27], ["Z"]], EAR_R = [["M", 0.9, 0.5], ["L", 0.85, 0.04], ["L", 0.57, 0.27], ["Z"]];
-const EARS = [["M", 0.18, 0.38], ["L", 0.2, 0.15], ["L", 0.35, 0.28], ["Z"], ["M", 0.82, 0.38], ["L", 0.8, 0.15], ["L", 0.65, 0.28], ["Z"]];
-const OPEN_EYES = [...ring(0.36, 0.56, 0.06), ...ring(0.64, 0.56, 0.06)];
-const HAPPY_EYES = [["M", 0.28, 0.59], ["Q", 0.36, 0.48, 0.44, 0.59], ["M", 0.56, 0.59], ["Q", 0.64, 0.48, 0.72, 0.59]];
-const NOSE_D = [["M", 0.46, 0.65], ["L", 0.54, 0.65], ["L", 0.5, 0.7], ["Z"]];
-const O_MOUTH = ring(0.5, 0.78, 0.05);
-const W_MOUTH = [["M", 0.41, 0.73], ["Q", 0.455, 0.79, 0.5, 0.73], ["Q", 0.545, 0.79, 0.59, 0.73]];
-const CHEEKS = [...ring(0.26, 0.7, 0.055), ...ring(0.74, 0.7, 0.055)];
+// The two cats. Each is a coat color, ear colors, an eye-ring color, and patches drawn
+// on the body ("under" the head) and on the face ("over" it), in a 0...1 square.
+const CATS = [
+  { // cream-orange kitten with a white muzzle and chest
+    coat: "#F4BE8A", ear: "#F4BE8A", inner: "#F6A9A0", eye: "#BFD3E2",
+    under: [{ d: [["M", 0.38, 1], ["Q", 0.38, 0.8, 0.5, 0.8], ["Q", 0.62, 0.8, 0.62, 1], ["Z"]], fill: WHITE }],
+    over: [{ d: ring(0.5, 0.62, 0.13), fill: WHITE }],
+    marks: { d: [["M", 0.5, 0.14], ["L", 0.5, 0.23], ["M", 0.41, 0.16], ["L", 0.43, 0.24], ["M", 0.59, 0.16], ["L", 0.57, 0.24]], color: "#DE9A5E" } },
+  { // dilute tortie: soft gray with cream patches, a white chin and one cream paw
+    coat: "#A3A2AD", ear: "#77768A", inner: "#B48E9A", eye: "#D3CFA0",
+    under: [{ d: ring(0.66, 0.93, 0.065), fill: "#F0CFAA" }],
+    over: [{ d: [["M", 0.46, 0.11], ["Q", 0.5, 0.3, 0.46, 0.52], ["L", 0.57, 0.52], ["Q", 0.6, 0.3, 0.55, 0.11], ["Z"]], fill: "#F0CFAA" }, { d: ring(0.28, 0.6, 0.07), fill: "#F0CFAA" }, { d: ring(0.5, 0.66, 0.1), fill: WHITE }],
+    marks: null },
+];
+// --------------------------------------------------------------------------
+const BODY = [["M", 0.2, 1], ["Q", 0.18, 0.68, 0.5, 0.68], ["Q", 0.82, 0.68, 0.8, 1], ["Z"]], HEAD = ring(0.5, 0.46, 0.36);
+const EAR_L = [["M", 0.14, 0.4], ["L", 0.16, 0.02], ["L", 0.45, 0.16], ["Z"]], EAR_R = [["M", 0.86, 0.4], ["L", 0.84, 0.02], ["L", 0.55, 0.16], ["Z"]];
+const IN_L = [["M", 0.2, 0.3], ["L", 0.21, 0.11], ["L", 0.36, 0.19], ["Z"]], IN_R = [["M", 0.8, 0.3], ["L", 0.79, 0.11], ["L", 0.64, 0.19], ["Z"]];
+const EYE_RINGS = [...ring(0.34, 0.46, 0.105), ...ring(0.66, 0.46, 0.105)], PUPILS = [...ring(0.34, 0.46, 0.08), ...ring(0.66, 0.46, 0.08)], GLINTS = [...ring(0.365, 0.435, 0.022), ...ring(0.685, 0.435, 0.022)];
+const HAPPY_EYES = [["M", 0.26, 0.49], ["Q", 0.34, 0.38, 0.42, 0.49], ["M", 0.58, 0.49], ["Q", 0.66, 0.38, 0.74, 0.49]];
+const NOSE_D = [["M", 0.465, 0.575], ["L", 0.535, 0.575], ["L", 0.5, 0.62], ["Z"]];
+const FROWN = [["M", 0.455, 0.69], ["Q", 0.5, 0.645, 0.545, 0.69]];
+const SMILE = [["M", 0.42, 0.65], ["Q", 0.46, 0.71, 0.5, 0.65], ["Q", 0.54, 0.71, 0.58, 0.65]];
+const CHEEKS = [...ring(0.21, 0.6, 0.05), ...ring(0.79, 0.6, 0.05)];
 
-const cat = (s, coat, mood, side) => { const glad = mood !== "hungry", stroke = { stroke: FACE, lineWidth: Math.max(2, s * 0.045), lineCap: "round" };
-  return ZStack({ width: s, height: s, rotation: mood === "yum" ? side * 8 : 0, animation: { curve: "bouncy", value: mood } },
-    Path({ d: EAR_L, fill: coat }), Path({ d: EAR_R, fill: coat }), Path({ d: HEAD, fill: coat }), Path({ d: EARS, fill: PINK }),
-    glad ? Path({ d: HAPPY_EYES, ...stroke }) : Path({ d: OPEN_EYES, fill: FACE }),
-    Path({ d: NOSE_D, fill: NOSE }),
-    glad ? Path({ d: W_MOUTH, ...stroke }) : Path({ d: O_MOUTH, fill: FACE }),
-    glad ? Path({ d: CHEEKS, fill: BLUSH }) : null); };
+const cat = (s, c, mood, side) => { const glad = mood !== "hungry", stroke = { stroke: FACE, lineWidth: Math.max(2, s * 0.04), lineCap: "round" }, fill = (d, color) => Path({ d, fill: color });
+  return ZStack({ width: s, height: s, rotation: mood === "yum" ? side * 7 : 0, animation: { curve: "bouncy", value: mood } },
+    fill(BODY, c.coat), c.under.map(p => fill(p.d, p.fill)),
+    fill(EAR_L, c.ear), fill(EAR_R, c.ear), fill(IN_L, c.inner), fill(IN_R, c.inner), fill(HEAD, c.coat),
+    c.over.map(p => fill(p.d, p.fill)), c.marks ? Path({ d: c.marks.d, stroke: c.marks.color, lineWidth: Math.max(2, s * 0.035), lineCap: "round" }) : null,
+    glad ? Path({ d: HAPPY_EYES, ...stroke }) : [fill(EYE_RINGS, c.eye), fill(PUPILS, FACE), fill(GLINTS, WHITE)],
+    fill(NOSE_D, NOSE), Path({ d: glad ? SMILE : FROWN, ...stroke }),
+    glad ? fill(CHEEKS, BLUSH) : null); };
 const cats = (s, mood, n) => ZStack({ align: "top", label: mood === "hungry" ? "Two cats, hungry" : "Two cats, fed and happy" },
-  HStack({ spacing: Math.round(s * 0.08) }, cat(s, COATS[0], mood, -1), cat(s, COATS[1], mood, 1)),
+  HStack({ spacing: Math.round(s * 0.06) }, cat(s, CATS[0], mood, -1), cat(s, CATS[1], mood, 1)),
   Icon("heart", { style: "fill", font: 17, color: HEART, hidden: mood !== "yum", effect: { value: n }, offset: { y: -6 }, transition: "scale" }));
+// The day's cans as check circles: solid with a check when done, a faint disc when still to come.
+const checks = (n, d, max, column) => { const total = Math.min(max, Math.max(GOAL, n)), over = n > total;
+  const one = i => { const done = i < n, last = i === total - 1;
+    return ZStack({ width: d, height: d }, Circle({ fill: done ? INK : INK25 }),
+      done ? (over && last ? Text(String(n), { font: 13, weight: "bold", color: GROUND }) : Icon("check", { font: Math.round(d * 0.6), weight: "bold", color: GROUND, effect: i === n - 1 ? { value: n } : undefined })) : null); };
+  const kids = Array.from({ length: total }, (_, i) => one(i)), o = { spacing: 4, label: count(n, "can") + " today, goal " + GOAL };
+  return column ? VStack(o, kids) : HStack(o, kids); };
 
 const todayOf = ctx => dayOf(ctx.now, ctx.timeZone);
 const cansOn = (ctx, day) => ctx.state.cans.filter(at => dayOf(at, ctx.timeZone) === day);
@@ -78,7 +102,7 @@ widget = {
 
     if (f === "small") {
       return VStack({ ...root, spacing: 6 },
-        HStack({ height: 52, maxWidth: "infinity" }, cats(50, mood, s.cans.length)),
+        HStack({ height: 50, maxWidth: "infinity", spacing: 0 }, cats(46, mood, s.cans.length), Spacer({ minLength: 4 }), checks(n, 22, 2, true)),
         t(n ? "Fed " + clock(last) : "Not fed yet", 17, "bold", { height: 20, minScale: 0.8, contentTransition: "numericText", accentable: true, maxWidth: "infinity" }),
         Spacer({ minLength: 0 }),
         HStack({ spacing: 8, height: 36, margin: { horizontal: -4, bottom: -4 } }, main("Fed", "feed", undefined, { font: 13, height: 36, padding: { horizontal: 8 }, maxWidth: "infinity" }), undoKey(36)));
@@ -89,14 +113,14 @@ widget = {
         VStack({ align: "leading", spacing: 2, ...FULL },
           second("Cat food today"),
           t(n ? clock(last) : "Not yet", 28, "bold", { contentTransition: "numericText", accentable: true, minScale: 0.8 }),
-          second(n ? count(n, "can") + (fresh ? " · Yum!" : "") : before, 15, { minScale: 0.87 }),
+          HStack({ spacing: 8, height: 22 }, checks(n, 20, 4), second(n ? (fresh ? "Yum!" : count(n, "can")) : "No cans yet", 15)),
           Spacer({ minLength: 0 }),
           keys(36)));
     }
     const xl = f === "extraLarge", catSize = xl ? 96 : 76;
-    const heroBlock = VStack({ align: "leading", spacing: 4, ...LEFT, height: 58 },
+    const heroBlock = VStack({ align: "leading", spacing: 4, ...LEFT, height: 64 },
       t(n ? "Fed " + clock(last) : "Not fed yet", 28, "bold", { contentTransition: "numericText", accentable: true }),
-      second(n ? count(n, "can") + " today" + (fresh ? " · Yum!" : "") : before));
+      HStack({ spacing: 8, height: 24 }, checks(n, 22, 5), second(n ? (fresh ? "Yum! " + count(n, "can") : count(n, "can") + " today") : before, 15, { minScale: 0.87 })));
     const strip = () => { const days = Array.from({ length: 7 }, (_, i) => today - 6 + i), counts = days.map(d => cansOn(ctx, d).length), top = Math.max(2, ...counts), bh = 34;
       return box({ maxWidth: "infinity", margin: { horizontal: -4 } },
         t("This week", 15, "semibold"),
@@ -104,7 +128,7 @@ widget = {
           ZStack({ align: "bottom", width: 12, height: bh }, Capsule({ fill: counts[i] > 0 ? ACCENT : INK25, width: 12, height: Math.max(12, counts[i] / top * bh) })),
           t(sayDay(d, ctx.locale, { weekday: "narrow" }), 13, d === today ? "bold" : "regular", { color: d === today ? INK : { color: INK, opacity: 0.62 } }))))));
     };
-    const used = catSize + 12 + 58 + 12 + 40 + 12 + (xl ? 102 + 12 : 0), room = ctx.height - 40 + 4 - used - 24;
+    const used = catSize + 12 + 64 + 12 + 40 + 12 + (xl ? 102 + 12 : 0), room = ctx.height - 40 + 4 - used - 24;
     const rows = Math.max(1, Math.min(7, Math.floor(room / 36))), rh = room / rows - 1;
     const row = at => HStack({ spacing: 8, height: rh, maxWidth: "infinity" }, Icon("bowl-food", { font: 17, color: ACCENT }), t(ago(at), 15, "semibold", LEFT), second(clock(at), 15, { fixedSize: true, monospacedDigit: true }));
     return VStack({ ...root, spacing: 12 },
@@ -113,6 +137,6 @@ widget = {
       HStack({ spacing: 8, height: 40, margin: { horizontal: -4 } }, feedKey(40, true), undoKey(40)),
       xl ? strip() : null,
       s.cans.length ? List({ id: "cans", spacing: 0 }, Header({ height: 24 }, t("Recent cans", 17, "semibold", { ...LEFT, minScale: 0.88 })), s.cans.slice(0, 40).map(row))
-        : VStack({ spacing: 6, ...FULL }, Icon("paw-print", { font: 28, style: "duotone", color: INK, fill: COATS[0] }), second("Each can shows up here")));
+        : VStack({ spacing: 6, ...FULL }, Icon("paw-print", { font: 28, style: "fill", color: INK }), second("Each can shows up here")));
   },
 };
