@@ -37,11 +37,14 @@ def hero(state):
     out.alpha_composite(b, (a.width - 30, h - bh))
     return out
 
-paper(1024, 1024).save(os.path.join(HERE, "paper.png"))
+# Files the widget loads: small, so they download fast.
+paper(640, 640).save(os.path.join(HERE, "paper.jpg"), quality=82)
 for state in ("before", "after"):
     cats = hero(state)
-    cats.save(os.path.join(HERE, state + ".png"))
+    small = cats.resize((900, round(cats.height * 900 / cats.width)), Image.LANCZOS)
+    small.quantize(255, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG).save(os.path.join(HERE, state + ".png"), optimize=True)
     bg = paper(cats.width + 120, cats.height + 120).convert("RGBA")
     bg.alpha_composite(cats, (60, 60))
-    bg.convert("RGB").save(os.path.join(HERE, f"preview-{state}.png"))
-print("wrote paper.png, before.png, after.png and previews")
+    bg.convert("RGB").save(os.path.join(HERE, f"preview-{state}.jpg"), quality=85)
+    print(state, small.size)
+print("wrote paper.jpg, before.png, after.png and previews")
