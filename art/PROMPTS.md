@@ -66,7 +66,7 @@ Do not change anything else. The two pictures must line up when swapped.
 python3 art/make_hero.py
 ```
 
-That writes `before.png` and `after.png` (both cats side by side, with soft edges) and `paper.png` (the beige paper background) for the widget.
+That cuts the cats (with their color blobs) out of the paper and writes `before.png` and `after.png` (both cats side by side, transparent around them) and `grain.png` (a see-through paper grain the widget lays over its beige background). The cut-out works because the paper is one even pale color, so keep the paper plain in your pictures. Then follow "Use it with your own cats" in the [README](../README.md).
 
 ## What we tried that did not work
 

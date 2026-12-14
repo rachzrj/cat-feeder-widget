@@ -1,1 +1,28 @@
-{"skill": "933f79a6.08f58574", "harness": "1.1", "name": "Cat Can Log", "prompt": "A cute widget with my two cats, drawn in crayon with big color blocks and simple faces on pale beige rough paper, that logs whether I fed them a can of wet food today and at what time. Tapping Fed records the time, the cats' picture changes from before eating to after eating, and round check marks show how many times I fed them today.", "look": {"level": 4, "style": "Crayon cats on paper", "idea": "Did the cats get their can today, when", "hero": "a crayon picture of the two cats, before or after eating, check circles for today's cans, the time of the last can", "archetype": "picture", "palette": "pale beige rough paper with cocoa ink and crayon orange checks; dark brown paper with cream ink at night", "type": "rounded"}, "hosts": ["raw.githubusercontent.com"], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "933f79a6.f23666e5",
+ "harness": "1.1",
+ "name": "Cat Can Log",
+ "prompt": "A cute widget with my two cats, drawn in crayon with big color blocks and simple faces on pale beige rough paper, that logs whether I fed them a can of wet food today and at what time. Tapping Fed records the time, the cats' picture changes from before eating to after eating, and round check marks show how many times I fed them today.",
+ "look": {
+  "level": 4,
+  "style": "Crayon cats on paper",
+  "idea": "Did the cats get their can today, when",
+  "hero": "a crayon picture of the two cats, before or after eating, check circles for today's cans, the time of the last can",
+  "archetype": "picture",
+  "palette": "pale beige rough paper with cocoa ink and crayon orange checks; dark brown paper with cream ink at night",
+  "type": "rounded"
+ },
+ "hosts": [
+  "raw.githubusercontent.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
