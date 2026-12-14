@@ -25,12 +25,7 @@ You need an iPhone or iPad on iOS 26.4+ and the latest Claude app.
 3. In the Claude app, add the **Widgets** widget from Claude to your Home Screen, then touch and hold it → **Edit Widget** → pick **Cat Can Log**.
 
 ## Make it your cats
-The cats are drawn in code as flat shapes (no image files), so Claude can redraw them for you:
-
-1. Send Claude the two widget files **and a photo of each of your cats**.
-2. Say: *"Make me this iPhone widget, but redraw the two cats in the same flat style to look like mine."*
-
-Claude edits the `CATS` block at the top of `widget.js`: coat color, ear and eye colors, and patches (a white chest, a blaze, a spotted paw). You can also edit it by hand. One cat or three? Ask for that too.
+The cat art is moving to crayon-style pictures with a "before eating" and an "after eating" version of each cat. [`art/PROMPTS.md`](art/PROMPTS.md) has the prompts to make the same two pictures from a photo of your own cat.
 
 ## Files
 - `widget/widget.js`: the widget (layout, cat drawings, actions).
