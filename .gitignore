@@ -1,0 +1,5 @@
+# Files the widget checker generates; only widget.js and widget.json are the source
+widget/*
+!widget/widget.js
+!widget/widget.json
+.DS_Store
