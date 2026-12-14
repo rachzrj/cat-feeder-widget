@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the widget pictures: paper.png (beige rough paper) and the two cats side by side,
-before.png and after.png, with soft edges so they sit on the paper without a seam.
+"""Builds the pictures the widget loads, from the four drawings in art/source/:
 
-Usage: python3 art/make_hero.py   (reads art/source/*-before.png and *-after.png)
+  before.png, after.png   both cats side by side, cut out from their paper (transparent around them)
+  grain.png               a see-through paper grain that the widget lays over its background color
+
+Usage: python3 art/make_hero.py
 """
 import os
 from PIL import Image, ImageFilter, ImageChops, ImageDraw
@@ -11,40 +13,61 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "source")
 PAPER = (228, 210, 184)
 
-def paper(w, h):
-    base = Image.new("RGB", (w, h), PAPER)
-    fine = Image.effect_noise((w, h), 14)
-    soft = Image.effect_noise((w // 6, h // 6), 22).resize((w, h), Image.BICUBIC)
-    tex = ImageChops.add(fine, soft, 2, 0).convert("RGB")
-    return ImageChops.overlay(base, Image.blend(Image.new("RGB", (w, h), (128, 128, 128)), tex, 0.5))
-
-def feathered(img, edge=26):
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).rectangle((edge, edge, img.width - edge, img.height - edge), fill=255)
+def cutout(img, thresh=26):
+    """Remove the paper around the drawing: flood from the borders over paper-colored pixels."""
+    soft = img.filter(ImageFilter.GaussianBlur(3)).convert("RGB")
+    w, h = soft.size
+    key = (255, 0, 255)
+    seeds = [(x, y) for x in range(0, w, 40) for y in (0, h - 1)] + [(x, y) for y in range(0, h, 40) for x in (0, w - 1)]
+    for s in seeds:
+        if soft.getpixel(s) != key:
+            ImageDraw.floodfill(soft, s, key, thresh=thresh)
+    mask = Image.new("L", (w, h), 255)
+    mask.putdata([0 if p == key else 255 for p in soft.getdata()])
+    mask = mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
     out = img.convert("RGBA")
-    out.putalpha(mask.filter(ImageFilter.GaussianBlur(edge / 2.2)))
+    out.putalpha(mask)
     return out
 
 def hero(state):
-    a = Image.open(os.path.join(SRC, f"orange-{state}.png")).crop((110, 60, 1450, 1460))
-    b = Image.open(os.path.join(SRC, f"tortie-{state}.png")).crop((100, 180, 1460, 1340))
+    a = cutout(Image.open(os.path.join(SRC, f"orange-{state}.png"))).crop((150, 110, 1420, 1400))
+    b = cutout(Image.open(os.path.join(SRC, f"tortie-{state}.png"))).crop((130, 230, 1430, 1290))
     h = 620
-    a = feathered(a.resize((round(a.width * h / a.height), h), Image.LANCZOS))
-    bh = 520
-    b = feathered(b.resize((round(b.width * bh / b.height), bh), Image.LANCZOS))
-    out = Image.new("RGBA", (a.width + b.width - 30, h), (0, 0, 0, 0))
+    a = a.resize((round(a.width * h / a.height), h), Image.LANCZOS)
+    bh = 510
+    b = b.resize((round(b.width * bh / b.height), bh), Image.LANCZOS)
+    out = Image.new("RGBA", (a.width + b.width - 10, h), (0, 0, 0, 0))
     out.alpha_composite(a, (0, 0))
-    out.alpha_composite(b, (a.width - 30, h - bh))
+    out.alpha_composite(b, (a.width - 10, h - bh))
     return out
 
-# Files the widget loads: small, so they download fast.
-paper(640, 640).save(os.path.join(HERE, "paper.jpg"), quality=82)
+def grain(size=400):
+    fine = Image.effect_noise((size, size), 30)
+    soft = Image.effect_noise((size // 5, size // 5), 26).resize((size, size), Image.BICUBIC)
+    n = ImageChops.add(fine, soft, 2, 0)
+    dark = n.point(lambda v: min(34, max(0, (128 - v) * 2)))
+    light = n.point(lambda v: min(34, max(0, (v - 128) * 2)))
+    out = Image.new("RGBA", (size, size), (60, 40, 20, 0))
+    out.putalpha(dark)
+    white = Image.new("RGBA", (size, size), (255, 250, 240, 0))
+    white.putalpha(light)
+    return Image.alpha_composite(out, white)
+
+def on_paper(img, color):
+    bg = Image.new("RGBA", (img.width + 120, img.height + 120), color + (255,))
+    g = grain()
+    for x in range(0, bg.width, g.width):
+        for y in range(0, bg.height, g.height):
+            bg.alpha_composite(g, (x, y))
+    bg.alpha_composite(img, (60, 60))
+    return bg.convert("RGB")
+
+grain().save(os.path.join(HERE, "grain.png"), optimize=True)
 for state in ("before", "after"):
     cats = hero(state)
-    small = cats.resize((900, round(cats.height * 900 / cats.width)), Image.LANCZOS)
-    small.quantize(255, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG).save(os.path.join(HERE, state + ".png"), optimize=True)
-    bg = paper(cats.width + 120, cats.height + 120).convert("RGBA")
-    bg.alpha_composite(cats, (60, 60))
-    bg.convert("RGB").save(os.path.join(HERE, f"preview-{state}.jpg"), quality=85)
+    small = cats.resize((720, round(cats.height * 720 / cats.width)), Image.LANCZOS)
+    small.save(os.path.join(HERE, state + ".png"), optimize=True)
+    on_paper(cats, PAPER).save(os.path.join(HERE, f"preview-{state}.jpg"), quality=85)
     print(state, small.size)
-print("wrote paper.jpg, before.png, after.png and previews")
+on_paper(hero("after"), (42, 32, 25)).save(os.path.join(HERE, "preview-after-dark.jpg"), quality=85)
+print("wrote grain.png, before.png, after.png and previews")
