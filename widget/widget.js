@@ -60,7 +60,7 @@ widget = {
 
     if (f === "small") return page(ctx, n > 0, VStack({ ...body, spacing: 8 },
       Spacer({ minLength: 0 }),
-      HStack({ spacing: 4, height: 20 }, can(20, n > 0), n ? Text(String(n), { font: 15, weight: "bold", color: ROSE, contentTransition: "numericText" }) : null, t(n ? clock(last) : "Not fed", 17, "bold", { minScale: 0.8, contentTransition: "numericText", accentable: true, label: n ? "Fed at " + clock(last) + ", " + count(n, "can") + " today" : "Not fed today" })),
+      HStack({ spacing: 4, height: 20 }, n ? Text(String(n), { font: 15, weight: "bold", color: ROSE, contentTransition: "numericText" }) : null, can(20, n > 0), t(n ? clock(last) : "Not fed", 17, "bold", { minScale: 0.8, contentTransition: "numericText", accentable: true, label: n ? "Fed at " + clock(last) + ", " + count(n, "can") + " today" : "Not fed today" })),
       keys(36, "Fed", false)));
 
     const title = (font, o) => t(n ? count(n, "can") + " today" : "No cans yet", font, "heavy", { contentTransition: "numericText", accentable: true, minScale: 0.8, ...o });
