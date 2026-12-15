@@ -1,15 +1,15 @@
 {
- "skill": "933f79a6.f23666e5",
+ "skill": "55f45c6a.51d7f48e",
  "harness": "1.1",
  "name": "Cat Can Log",
- "prompt": "A cute widget with my two cats, drawn in crayon with big color blocks and simple faces on pale beige rough paper, that logs whether I fed them a can of wet food today and at what time. Tapping Fed records the time, the cats' picture changes from before eating to after eating, and round check marks show how many times I fed them today.",
+ "prompt": "A cute widget that logs whether I fed my two cats a can of wet food today and at what time. Its background is one crayon picture: a sky blue block on top, and my cats lying on a big cream cushion below, where the words and buttons sit. Tapping Fed records the time, the picture changes from the cats before eating to the cats after eating, and round check marks show how many times I fed them today.",
  "look": {
   "level": 4,
-  "style": "Crayon cats on paper",
+  "style": "Crayon cats on a cushion",
   "idea": "Did the cats get their can today, when",
-  "hero": "a crayon picture of the two cats, before or after eating, check circles for today's cans, the time of the last can",
+  "hero": "a crayon picture of the cats on a cream cushion under sky blue, before or after eating; the time of the last can; a check circle for each can",
   "archetype": "picture",
-  "palette": "pale beige rough paper with cocoa ink and crayon orange checks; dark brown paper with cream ink at night",
+  "palette": "sky blue block on top, cream cushion below with dark brown ink, a pink button with deep rose words, pink check circles",
   "type": "rounded"
  },
  "hosts": [

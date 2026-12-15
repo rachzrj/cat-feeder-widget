@@ -1,75 +1,96 @@
 # Make your own cats
 
-The widget shows two pictures of each cat: **before eating** and **after eating**. This page has the prompts that produced the pictures in [`source/`](source), so you can make the same two pictures from a photo of your own cat with any image-generation AI that accepts a reference photo.
+The widget's background is one picture, in two versions: **before eating** and **after eating**. This page describes that picture and gives the prompts to make the same two versions from photos of your own cat (or two cats) with any image-generation AI that accepts reference photos.
 
-| | Before eating | After eating |
-|---|---|---|
-| Orange tabby | `source/orange-before.png` | `source/orange-after.png` |
-| Gray tortie | `source/tortie-before.png` | `source/tortie-after.png` |
+The reference pictures are in [`source/`](source): `scene-before.png` and `scene-after.png`.
 
-## The style, in one paragraph
+## What the picture must be
 
-A hand-drawn **crayon / oil-pastel** illustration with visible waxy grain and rough, slightly broken edges. The cat is built from **big flat patches of color**, like cut paper: one patch per marking, no outlines, no shading, no gradients. **Eyes and face are simple**: a small pink triangle nose, a tiny dark line mouth, three short dark whisker strokes on each side. Behind the cat is one loose **scribbled blob of a single flat color** (blue for a warm-colored cat, orange for a gray or dark cat). Everything sits on **pale beige paper with a rough, fibrous texture**. Square image, cat centered, lots of empty paper around it.
+The widget puts its words and buttons on the lower part of the picture, so the layout is fixed:
 
-## Step 1: the "before eating" picture
+- **Portrait, 2:3** (for example 1333 x 2000).
+- **Two flat color blocks, nothing else.** The **top** is a plain **sky blue** block (about `#93CEE2`). The **bottom** is a big **cream-white cushion / blanket** (about `#FDEECF`) that fills the full width and everything below it. Its top edge is a soft, slightly wavy line a little below the middle of the picture (around 58% from the top).
+- **The cats lie on the top edge of the cushion**, across the middle of the picture, so their bodies are against the blue and their paws or tail hang a little way down over the cream.
+- **Keep clear:** the top third (blue only) and the bottom third (cream only). The center of the cream, below the cats' chins, must be empty: that is where the words, the button and the little cans go. Hanging paws stay near the left and right edges.
+- **No more than two cats.** With one cat, it lies alone in the middle of the cushion.
+- No text, no props, no shadows on the background, no border.
 
-Upload a photo of your cat and use this prompt. Replace the bracketed parts.
+## The style
 
-```
-Draw this cat as a crayon / oil-pastel illustration, using the photo only for
-its coat colors, markings, eye color and pose.
+Hand-drawn **crayon / oil pastel on rough paper**: visible waxy grain, soft slightly broken edges, a fine paper tooth over the whole picture. Each cat is built from **big flat patches of color**, one patch per marking, with no outlines and almost no shading. **Faces are simple**: a small pink nose, a tiny dark line mouth, thin line eyes, a few fine whiskers. Soft, rounded, sleepy kitten proportions.
 
-Style: big flat patches of color like cut paper, one patch per marking, with
-visible waxy crayon grain and rough, slightly broken edges. No outlines, no
-shading, no gradients, no realistic fur.
+## Step 1: "before eating"
 
-Face: simple. Small round eyes: a flat [eye color] iris with a small black
-dot pupil, on a small off-white eye shape. A small pink triangle nose. A tiny
-dark "Y"-shaped line mouth, neutral and a little serious. Three short dark
-crayon whisker strokes on each side. Ears are simple triangles with a flat
-[pink / dark] inner patch.
-
-The cat is [sitting upright looking up, tail curled up beside it / lying down
-as a loaf with one front paw showing], facing the viewer, wide-eyed and
-waiting for food.
-
-Background: one loose scribbled blob of flat [dusty blue / mustard orange]
-crayon behind the cat, on pale beige paper with a rough fibrous texture.
-Square image, the cat centered, generous empty paper around it. No text.
-```
-
-## Step 2: the "after eating" picture
-
-In the **same chat**, right after step 1 (so the AI keeps the first picture as its reference), send:
+Upload one photo per cat and use this prompt. Replace the bracketed parts. For one cat, use the one-cat lines.
 
 ```
-Make a second version of this exact illustration: same cat, same pose, same
-colors, same background blob, same paper, same crayon grain. Change only the
-face, so the cat looks very happy after eating:
+Draw [my cat / my two cats] from the photo(s) as a crayon / oil-pastel
+illustration. Use the photos only for coat colors, markings and ear shape.
 
-- eyes closed into two short dark upward-curved arcs (a happy squint)
-- a soft pink crayon blush patch on each cheek
-- the mouth is a small curved smile, with a little pink tongue licking out
-  to one side
+Format: portrait, 2:3.
 
-Do not change anything else. The two pictures must line up when swapped.
+Layout: two flat color blocks only. The top is a plain sky blue (#93CEE2).
+The bottom is one big cream-white cushion (#FDEECF) that fills the full
+width and everything below it; its top edge is a soft, slightly wavy line a
+little below the middle of the picture.
+
+[Two cats: The two cats lie side by side on the top edge of the cushion,
+heads together in the middle, chins resting on the cushion, each with one
+front leg hanging down over the cream near the left and right edges.]
+[One cat: The cat lies alone in the middle of the top edge of the cushion,
+chin resting on it, with one front leg hanging down over the cream to one
+side.]
+
+Mood: before eating. Sleepy and a little grumpy, waiting for food. Eyes
+closed as short straight lines, a tiny downturned "Y" mouth, no blush.
+
+Style: big flat patches of color, one patch per marking, with visible waxy
+crayon grain, soft slightly broken edges and a fine rough-paper texture
+over the whole picture. No outlines, no realistic fur, no gradients, no
+shadows. Simple faces: small pink nose, tiny dark line mouth, a few fine
+whiskers.
+
+Keep the top third (blue) and the bottom third (cream) completely empty,
+and keep the center of the cream below the cats empty. No text.
+```
+
+## Step 2: "after eating"
+
+In the **same chat**, right after step 1, send:
+
+```
+Make a second version of this illustration: same cats, same colors and
+markings, same blue block and cream cushion at the same height, same crayon
+grain and paper texture. Now the cats have just eaten and are very happy:
+
+[Two cats: one cat rolls onto its back with its belly up and paws curled,
+the other leans its head against it, one paw hanging over the cushion.]
+[One cat: the cat rolls onto its side with its belly showing and paws
+curled, tail hanging over the cushion.]
+
+Faces: eyes closed into happy upward curves, a soft pink blush patch on each
+cheek, a small curved smile, and one cat licking its lips with a little
+pink tongue.
+
+Keep the top third (blue) and the bottom third (cream) completely empty,
+and keep the center of the cream below the cats empty. No text.
 ```
 
 ## Checklist before you use the pictures
 
-- Both pictures are square and the same size, and the cat does not move between them.
-- The paper color is the same pale beige in both (around `#E4D2B8`).
-- Only the eyes, cheeks and mouth differ.
-- Name them `<name>-before.png` and `<name>-after.png`, put them in `art/source/`, set the file names and crop boxes in `make_hero.py`, and run:
+- Both are portrait 2:3 and the same size.
+- The blue and the cream are the same colors in both, and the cushion's edge is at about the same height in both.
+- At most two cats. Nothing but cream in the bottom third and in the center below the cats.
+- Save them as `art/source/scene-before.png` and `art/source/scene-after.png` in your fork, then run `python3 art/make_backgrounds.py`. It crops them for each widget size into `art/bg/`.
 
-```bash
-python3 art/make_hero.py
-```
+## Colors of the widget (fixed)
 
-That cuts the cats (with their color blobs) out of the paper and writes `before.png` and `after.png` (both cats side by side, transparent around them) and `grain.png` (a see-through paper grain the widget lays over its beige background). The cut-out works because the paper is one even pale color, so keep the paper plain in your pictures. Then follow "Use it with your own cats" in the [README](../README.md).
+Everything in the widget comes from two blocks: the **blue** on top, which stays empty, and the **cream** below, which carries every word and control. On the cream: dark text, a **pink button** (`#F99FA9`) with deep rose words (`#6E2236`), and one little can picture for each can today (a pale shadow of a can when there is none yet).
+
+These colors, the blue and cream blocks and the can picture stay the same for everyone. **The only thing you change is the cats.**
 
 ## What we tried that did not work
 
 - Flat geometric vector cats (circles and triangles): too stiff.
-- Big cartoon eyes: not the look. Keep the eyes small and simple.
-- A blue widget background: the beige paper is part of the style.
+- Big cartoon eyes: not the look. Keep faces small and simple.
+- Separate cat cut-outs on a beige paper or dark blue widget: replaced by this one-picture layout.
