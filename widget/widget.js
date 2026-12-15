@@ -31,8 +31,9 @@ const page = (ctx, fed, content) => { const f = ctx.family, name = (f === "extra
 // One can, one circle: pink with a check when done, pale when still to come.
 const circle = (d, done, mark, bump) => ZStack({ width: d, height: d }, Circle({ fill: done ? PINK : EMPTY }),
   done ? (mark ? Text(String(mark), { font: 13, weight: "bold", color: ROSE }) : Icon("check", { font: Math.round(d * 0.6), weight: "bold", color: ROSE, effect: bump ? { value: bump } : undefined })) : null);
+// The cans are lifted a little, so that they stand on the baseline of the words beside them.
 // One can picture for each can today, MOST at the most (the title says the number). With none: one pale shadow of a can.
-const can = (d, full) => Image(ART + (full ? "can.png" : "can-empty.png"), { mode: "fit", width: d, height: d });
+const can = (d, full) => Image(ART + (full ? "can.png" : "can-empty.png"), { mode: "fit", width: d, height: d, offset: { y: -4 } });
 const cans = (n, d) => HStack({ spacing: 4, height: d, label: n ? count(n, "can") + " today" : "No can yet today" },
   n ? Array.from({ length: Math.min(n, MOST) }, () => can(d, true)) : can(d, false));
 
