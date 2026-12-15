@@ -41,15 +41,23 @@ def hero(state):
     out.alpha_composite(b, (a.width - 10, h - bh))
     return out
 
-def grain(size=400):
-    fine = Image.effect_noise((size, size), 30)
-    soft = Image.effect_noise((size // 5, size // 5), 26).resize((size, size), Image.BICUBIC)
-    n = ImageChops.add(fine, soft, 2, 0)
-    dark = n.point(lambda v: min(34, max(0, (128 - v) * 2)))
-    light = n.point(lambda v: min(34, max(0, (v - 128) * 2)))
-    out = Image.new("RGBA", (size, size), (60, 40, 20, 0))
+def grain(size=640):
+    """Fine paper tooth: tiny dark and light specks, plus a few short fibers. Mostly see-through."""
+    import random
+    random.seed(3)
+    n = Image.effect_noise((size, size), 34).filter(ImageFilter.GaussianBlur(0.55))
+    step = lambda v: (v // 6) * 6
+    dark = n.point(lambda v: step(min(26, max(0, (120 - v) * 2))))
+    light = n.point(lambda v: step(min(22, max(0, (v - 136) * 2))))
+    fibers = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(fibers)
+    for _ in range(90):
+        x, y, dx, dy = random.randrange(size), random.randrange(size), random.randint(-9, 9), random.randint(-4, 4)
+        d.line((x, y, x + dx, y + dy), fill=random.choice((18, 24, 30)), width=1)
+    dark = ImageChops.lighter(dark, fibers)
+    out = Image.new("RGBA", (size, size), (70, 48, 26, 0))
     out.putalpha(dark)
-    white = Image.new("RGBA", (size, size), (255, 250, 240, 0))
+    white = Image.new("RGBA", (size, size), (255, 251, 242, 0))
     white.putalpha(light)
     return Image.alpha_composite(out, white)
 

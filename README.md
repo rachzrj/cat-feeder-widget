@@ -7,6 +7,8 @@ A tiny iPhone Home Screen widget for the Claude app: tap once when your cats get
   <img src="art/preview-after.jpg" width="330" alt="The two cats after eating">
 </p>
 
+<img src="docs/preview.png" width="680" alt="The widget in small, medium and large, before and after feeding, and in dark mode">
+
 ## What it does
 - **Fed / Another can** logs a can with the time. **Undo** removes the last one.
 - The picture switches from "before eating" to "after eating" when you log a can.

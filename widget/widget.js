@@ -78,9 +78,9 @@ widget = {
 
     if (f === "small") {
       return page(ctx, VStack({ ...inner, spacing: 0 },
-        HStack({ maxWidth: "infinity" }, cats(104, mood, s.cans.length)),
+        HStack({ maxWidth: "infinity", margin: { top: -8, horizontal: -6 } }, cats(134, mood, s.cans.length)),
         Spacer({ minLength: 0 }),
-        HStack({ spacing: 6, height: 20, maxWidth: "infinity" }, checks(n, 16, 2), t(n ? clock(last) : "Not fed", 15, "bold", { minScale: 0.87, contentTransition: "numericText", accentable: true, maxWidth: "infinity", frameAlign: "trailing" })),
+        HStack({ spacing: 6, height: 18, maxWidth: "infinity" }, checks(n, 16, 2), t(n ? clock(last) : "Not fed", 15, "bold", { minScale: 0.87, contentTransition: "numericText", accentable: true, maxWidth: "infinity", frameAlign: "trailing" })),
         Spacer({ minLength: 8 }),
         keys(36)));
     }
